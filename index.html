@@ -249,18 +249,18 @@
     function encodeData(obj) {
       const bytes = new TextEncoder().encode(JSON.stringify(obj));
       let bin = "";
-      bytes.forEach(b => bin += String.fromCharCode(b));
+      bytes.forEach(function(b) { bin += String.fromCharCode(b); });
       return btoa(bin);
     }
 
     function decodeData(b64) {
       const bin = atob(b64);
-      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      const bytes = Uint8Array.from(bin, function(c) { return c.charCodeAt(0); });
       return JSON.parse(new TextDecoder().decode(bytes));
     }
 
     function formatDate(iso) {
-      if (!iso || !iso.includes("-")) return iso || "";
+      if (!iso || iso.indexOf("-") === -1) return iso || "";
       const parts = iso.split("-");
       return parts[2] + "." + parts[1] + "." + parts[0];
     }
@@ -314,7 +314,7 @@
         el.style.left = Math.random() * 100 + "vw";
         el.style.animationDelay = Math.random() * 0.6 + "s";
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 3400);
+        setTimeout(function() { el.remove(); }, 3400);
       }
     }
 
@@ -335,7 +335,7 @@
       maker.style.display = "block";
     }
 
-    card.addEventListener("click", () => {
+    card.addEventListener("click", function() {
       const isOpen = card.classList.toggle("open");
       if (isOpen && !burstDone) {
         burstDone = true;
@@ -343,5 +343,4 @@
       }
     });
 
-    document.getElementById("genBtn").addEventListener("click", () => {
     
