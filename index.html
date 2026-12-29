@@ -4,98 +4,202 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Saǵan xat bar</title>
-<script src="https://jsdelivr.net"></script>
+<script src="https://cloudflare.com"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#5e111b,#2f070c);font-family:Georgia,serif;color:#2b1d14}
-.wrap{width:min(94vw,390px);text-align:center}
-.env{position:relative;background:linear-gradient(#fbf4e4,#f1e2c3);border:2px solid #c9a24b;border-radius:18px;padding:42px 22px 26px;box-shadow:0 20px 45px #0007;cursor:pointer;overflow:hidden}
-.flap{position:absolute;inset:0 0 auto 0;height:74px;background:#dec695;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.55s}
-.env.open .flap{transform:rotateX(180deg)}
-.seal{position:relative;z-index:2;width:54px;height:54px;margin:10px auto 12px;border-radius:50%;background:#9e1f2d;border:2px solid #e5c168;color:#fff;display:grid;place-items:center;font-size:22px}
-.env.open .seal,.env.open .hint{display:none}
-h1{margin:6px 0;font-size:26px;color:#5b111b}
-.hint{margin:0;font:12px sans-serif;color:#785b42;text-transform:uppercase}
-.letter{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed #c49f4c}
-.env.open .letter{display:block}
-.to{font-size:21px;font-weight:700;color:#6b1420;margin:0 0 8px}
-.note{font-size:16px;font-style:italic;margin:8px 0 12px}
-.meta{font:14px sans-serif;color:#5c4330;margin:4px 0}
-.timer{margin-top:12px;padding:8px;border-radius:10px;background:#7c111e14;border:1px solid #c9a24b77;font:600 13px sans-serif;color:#5b111b}
-.cf{position:fixed;top:-20px;font-size:18px;pointer-events:none;animation:fall 2.6s linear forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:0}}
-.maker{display:none;margin-top:16px;padding:16px;border-radius:14px;background:#fffaf0;border:1px solid #c9a24b;text-align:left;font-family:sans-serif}
-.maker label{display:block;font-size:12px;margin-top:8px;font-weight:700;color:#5b111b}
-.maker input,.maker textarea{width:100%;margin-top:4px;padding:8px;border:1px solid #cdb88d;border-radius:8px;font-size:14px}
-.btn{margin-top:10px;width:100%;padding:10px;border:0;border-radius:9px;background:#7c1926;color:#fff6e0;font-weight:700;cursor:pointer}
-.alt{background:#c9a24b;color:#2b1d14}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px 14px;background:radial-gradient(circle at 20% 10%,rgba(229,46,67,.28),transparent 45%),linear-gradient(160deg,#3d0c14,#190408);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff7ef;overflow-x:hidden}
+.wrap{width:min(94vw,390px)}
+.prog{position:relative;height:5px;border-radius:99px;background:rgba(255,255,255,.22);margin:0 4px 18px;display:none}
+.prog-fill{height:100%;width:0%;border-radius:99px;background:#ef2b3d;transition:width .35s ease}
+.prog-heart{position:absolute;top:50%;left:0%;transform:translate(-50%,-50%);font-size:16px;color:#ef2b3d;transition:left .35s ease}
+.card{position:relative;background:rgba(66,18,27,.92);border:1.5px solid rgba(255,220,210,.32);border-radius:24px;padding:26px 20px;text-align:center;box-shadow:0 22px 50px rgba(0,0,0,.55);overflow:hidden}
+.step{display:none}
+.step.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.scratch-box{position:relative;min-height:240px;border-radius:18px;background:radial-gradient(circle at 30% 25%,#8c2334,#3b0d15);display:grid;place-items:center;padding:24px;overflow:hidden}
+.scratch-box canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.sub{font-size:13px;color:rgba(255,235,228,.78);margin:0 0 8px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;margin:4px 0 12px;line-height:1.22}
+h1{font-size:26px}
+h2{font-size:24px}
+.btn{border:0;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:700;cursor:pointer;transition:transform .2s ease}
+.btn-red{background:#e62638;color:#fff;box-shadow:0 8px 20px rgba(230,38,56,.38)}
+.btn-white{background:#fff7f2;color:#3d0c14;padding:9px 20px;font-size:13px}
+.yn-zone{position:relative;min-height:118px;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.field{width:100%;padding:12px 14px;border:0;border-radius:14px;background:#fff7f2;color:#2e0c12;font-size:15px;margin:6px 0 12px;text-align:left}
+.lbl{display:block;text-align:left;font-size:12px;color:rgba(255,235,228,.8);margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tile{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,225,215,.35);border-radius:14px;padding:12px 8px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.2s}
+.tile span{font-size:24px}
+.tile.sel{background:#e62638;border-color:#ffd7c9;transform:scale(1.03)}
+.ticket{position:relative;background:#e62638;color:#fff;border-radius:16px;padding:16px 18px;text-align:left;margin:14px 0}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#3f1119;transform:translateY(-50%)}
+.ticket:before{left:-9px}
+.ticket:after{right:-9px}
+.ticket h3{margin:0 0 8px;font-size:20px;font-family:Georgia,serif}
+.ticket p{margin:4px 0;font-size:14px}
+.maker{display:none;margin-top:16px;background:rgba(255,248,242,.96);color:#2c0d12;border-radius:18px;padding:16px;font-size:13px}
+.maker label{display:block;font-weight:700;margin-top:8px;font-size:12px}
+.maker input{width:100%;padding:8px 10px;border:1px solid #d4b8b2;border-radius:9px;margin-top:3px;font-size:14px}
 #out{margin-top:12px;text-align:center;font-size:11px;word-break:break-all}
-#qr{display:inline-block;padding:10px;background:#fff;border:2px solid #c9a24b;border-radius:10px}
+#qr{display:inline-block;padding:8px;background:#fff;border-radius:10px;margin-top:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="env" id="card">
-    <div class="flap"></div>
-    <div class="seal">❤</div>
-    <h1>Saǵan xat bar</h1>
-    <p class="hint">Ashıw ushın usı jerdi bas</p>
-    <div class="letter" id="letter"></div>
+  <div class="prog" id="prog">
+    <div class="prog-fill" id="progFill"></div>
+    <div class="prog-heart" id="progHeart">❤</div>
   </div>
+
+  <div class="card">
+    <div class="step active" id="s0">
+      <div class="scratch-box" id="scBox">
+        <div>
+          <h2 id="s0Title">Guldana, saǵan xat bar</h2>
+          <p class="sub">Barmaǵıń menen óshirip ash</p>
+          <button type="button" class="btn btn-white" onclick="goStep(1)">Ashıw</button>
+        </div>
+        <canvas id="scCanvas"></canvas>
+      </div>
+    </div>
+
+    <div class="step" id="s1">
+      <p class="sub" id="s1Name">Guldana,</p>
+      <h2>Meniń menen svidaniege shıǵasań ba?</h2>
+      <div class="yn-zone" id="ynZone">
+        <button type="button" class="btn btn-red" id="yesBtn" onclick="goStep(2)">Awa</button>
+        <button type="button" class="btn btn-white" id="noBtn" onclick="dodgeNo()">Yaq</button>
+      </div>
+      <p class="sub" id="noHint">Jáne bir oylanıp kór</p>
+    </div>
+
+    <div class="step" id="s2">
+      <h2>Rasında da razı boldıń ba?</h2>
+      <p class="sub" style="margin-bottom:16px">Men júdá quwanıshlıman</p>
+      <button type="button" class="btn btn-red" onclick="goStep(3)">Álbette</button>
+    </div>
+
+    <div class="step" id="s3">
+      <h2>Usı waqıtqa tayar bol</h2>
+      <label class="lbl">Sáne</label>
+      <input class="field" type="date" id="pickDate" value="2027-01-02">
+      <label class="lbl">Waqıt</label>
+      <input class="field" type="time" id="pickTime" value="19:30">
+      <button type="button" class="btn btn-red" onclick="goStep(4)">Dawam etiw</button>
+    </div>
+
+    <div class="step" id="s4">
+      <h2>Ne jegiń keledi?</h2>
+      <p class="sub">Qálegenińdi tańla</p>
+      <div class="grid2" id="foodGrid"></div>
+      <button type="button" class="btn btn-red" onclick="goStep(5)">Dawam etiw</button>
+    </div>
+
+    <div class="step" id="s5">
+      <h2>Ne isleymiz?</h2>
+      <p class="sub">Qálegenińdi tańla</p>
+      <div class="grid2" id="actGrid"></div>
+      <button type="button" class="btn btn-red" onclick="finishQuest()">Dawam etiw</button>
+    </div>
+
+    <div class="step" id="s6">
+      <h2>Razı bolǵanıń ushın raxmet!</h2>
+      <div class="ticket" id="ticketBox"></div>
+      <p class="sub" id="signLine" style="margin-bottom:12px"></p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button type="button" class="btn btn-red" onclick="sendReply()">Juwaptı jiberiw</button>
+        <button type="button" class="btn btn-white" onclick="resetQuest()">Basınan</button>
+      </div>
+      <p class="sub" id="sentMsg" style="margin-top:10px"></p>
+    </div>
+  </div>
+
   <div class="maker" id="maker">
-    <strong>Jańa mirátnama jaratıw</strong>
-    <label>Kimge</label><input id="iTo" value="Guldana">
-    <label>Kimnen</label><input id="iFrom" value="Nurlibaydan">
-    <label>Sáne</label><input id="iDate" type="date" value="2027-01-02">
-    <label>Tekst</label><textarea id="iNote" rows="2">Sizdi quwanıshlı kúnimizde kútip qalamız!</textarea>
-    <button type="button" class="btn" id="gen">Silteme hám QR-kod jaratıw</button>
+    <strong>Jańa shaqırıw siltemesi hám QR-kod</strong>
+    <label>Kimge</label><input id="mTo" value="Guldana">
+    <label>Kimnen</label><input id="mFrom" value="Nurlibay">
+    <label>Sáne</label><input id="mDate" type="date" value="2027-01-02">
+    <label>Waqıt</label><input id="mTime" type="time" value="19:30">
+    <button type="button" class="btn btn-red" style="width:100%;margin-top:12px" onclick="buildLink()">Silteme hám QR-kod jaratıw</button>
     <div id="out"></div>
   </div>
 </div>
+
 <script>
-const card=document.getElementById("card"),letter=document.getElementById("letter"),maker=document.getElementById("maker");
-let burst=false;
-const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
-const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))));
-function show(d){
-  letter.textContent="";
-  const add=(cls,txt)=>{const e=document.createElement("div");e.className=cls;e.textContent=txt;letter.appendChild(e);};
-  if(d.to)add("to","Húrmetli "+d.to+"!");
-  if(d.note)add("note","«"+d.note+"»");
-  if(d.date){
-    add("meta","Sáne: "+d.date.split("-").reverse().join("."));
-    const diff=new Date(d.date+"T00:00:00")-Date.now();
-    if(diff>0)add("timer","Qalǵan waqıt: "+Math.floor(diff/864e5)+" kún "+Math.floor(diff%864e5/36e5)+" saat");
-  }
-  if(d.from)add("meta","Húrmet penen: "+d.from);
+var foods=[["🍕","Picca"],["🍣","Sushi"],["🍔","Burger"],["🍚","Palaw"],["☕","Kofe"],["🍰","Tort"]];
+var acts=[["🎬","Kino"],["🎳","Bouling"],["🎤","Karaoke"],["🌙","Qıdırıw"],["⛸","Katok"],["🎨","Master-klass"]];
+var cfg={to:"Guldana",from:"Nurlibay",date:"2027-01-02",time:"19:30"};
+var selFood="Burger";
+var selAct="Qıdırıw";
+var noCount=0;
+var noHints=["Jáne bir oylanıp kór","Men kútip turman","Awa túymesi jaqınraq tur","Qáne, bir oylan"];
+
+function enc(o){
+  var b=new TextEncoder().encode(JSON.stringify(o));
+  var s="";
+  for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);
+  return btoa(s);
 }
-function boom(){
-  const ic=["❤","✨","✦","💛"];
-  for(let i=0;i<20;i++){
-    const s=document.createElement("span");
-    s.className="cf";s.textContent=ic[i%4];
-    s.style.left=Math.random()*100+"vw";
-    s.style.animationDelay=Math.random()*.5+"s";
-    document.body.appendChild(s);
-    setTimeout(()=>s.remove(),3100);
+function dec(h){
+  var s=atob(h);
+  var b=new Uint8Array(s.length);
+  for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(b));
+}
+function fillGrid(id,items,current,cb){
+  var box=document.getElementById(id);
+  box.innerHTML="";
+  for(var i=0;i<items.length;i++){
+    (function(pair){
+      var el=document.createElement("button");
+      el.type="button";
+      el.className="tile"+(pair[1]===current?" sel":"");
+      var sp=document.createElement("span");
+      sp.textContent=pair[0];
+      el.appendChild(sp);
+      el.appendChild(document.createTextNode(pair[1]));
+      el.onclick=function(){
+        cb(pair[1]);
+        fillGrid(id,items,pair[1],cb);
+      };
+      box.appendChild(el);
+    })(items[i]);
   }
 }
-const h=location.hash.slice(1);
-if(h){try{show(dec(h));}catch(e){show({note:"Silteme nadurıs."});}}
-else{show({to:"Guldana",from:"Nurlibaydan",date:"2027-01-02",note:"Sizdi quwanıshlı kúnimizde kútip qalamız!"});maker.style.display="block";}
-card.onclick=()=>{if(card.classList.toggle("open")&&!burst){burst=true;boom();}};
-document.getElementById("gen").onclick=()=>{
-  const p={to:iTo.value.trim(),from:iFrom.value.trim(),date:iDate.value,note:iNote.value.trim()};
-  show(p);
-  const url=location.href.split("#").shift()+"#"+enc(p);
-  out.textContent="";
-  const q=document.createElement("div");q.id="qr";out.appendChild(q);
-  if(window.QRCode)new QRCode(q,{text:url,width:200,height:200,colorDark:"#4a0e16",colorLight:"#ffffff"});
-  const sv=document.createElement("button");sv.className="btn alt";sv.textContent="QR-kodtı júklep alıw (PNG)";
-  sv.onclick=()=>{const c=q.querySelector("canvas"),m=q.querySelector("img"),u=c?c.toDataURL():m?.src;if(u){const a=document.createElement("a");a.href=u;a.download="shaqiriw-qr.png";a.click();}};
-  out.appendChild(sv);
-  const lnk=document.createElement("div");lnk.style.marginTop="8px";lnk.textContent=url;out.appendChild(lnk);
-};
-</script>
-</body>
-</html>
+function applyCfg(){
+  document.getElementById("s0Title").textContent=cfg.to+", saǵan xat bar";
+  document.getElementById("s1Name").textContent=cfg.to+",";
+  document.getElementById("pickDate").value=cfg.date||"2027-01-02";
+  document.getElementById("pickTime").value=cfg.time||"19:30";
+}
+function goStep(n){
+  var steps=document.querySelectorAll(".step");
+  for(var i=0;i<steps.length;i++)steps[i].classList.remove("active");
+  document.getElementById("s"+n).classList.add("active");
+  var prog=document.getElementById("prog");
+  if(n===0){prog.style.display="none";}
+  else{
+    prog.style.display="block";
+    var pct=Math.min(100,Math.round((n/6)*100));
+    document.getElementById("progFill").style.width=pct+"%";
+    document.getElementById("progHeart").style.left=pct+"%";
+  }
+}
+function dodgeNo(){
+  noCount++;
+  var noBtn=document.getElementById("noBtn");
+  var yesBtn=document.getElementById("yesBtn");
+  var zone=document.getElementById("ynZone");
+  var maxX=Math.max(20,zone.clientWidth-noBtn.offsetWidth-16);
+  var maxY=Math.max(20,zone.clientHeight-noBtn.offsetHeight-10);
+  noBtn.style.position="absolute";
+  noBtn.style.left=Math.floor(Math.random()*maxX)+"px";
+  noBtn.style.top=Math.floor(Math.random()*maxY)+"px";
+  noBtn.style.transform="scale("+Math.max(0.62,1-noCount*0.08)+")";
+  yesBtn.style.transform="scale("+Math.min(1.38,1+noCount*0.09)+")";
+  document.getElementById("noHint").textContent=noHints[noCount%noHints.length];
+}
+function finishQuest(){
+  var d=document.getElementById("pickDate").value||cfg.date;
+  
