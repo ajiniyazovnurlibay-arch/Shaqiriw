@@ -6,6 +6,7 @@
   <title>Saǵan xat bar</title>
   <meta property="og:title" content="Saǵan xat bar">
   <meta property="og:description" content="Ashıw ushın usı jerdi bas">
+  <script src="https://cloudflare.com"></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -13,134 +14,204 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 20px;
-      background: radial-gradient(circle at top, #872330, #4d1018);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 22px 16px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.18), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(168, 38, 56, 0.35), transparent 45%),
+        linear-gradient(160deg, #5e111b 0%, #2f070c 100%);
+      font-family: Georgia, "Times New Roman", serif;
       color: #2b1d14;
+      overflow-x: hidden;
     }
     .wrap {
-      width: min(92vw, 390px);
+      position: relative;
+      z-index: 2;
+      width: min(94vw, 400px);
       text-align: center;
     }
     .envelope {
       position: relative;
-      background: #f5ebd6;
-      border-radius: 14px;
-      padding: 36px 24px 28px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, #fbf4e4 0%, #f1e2c3 100%);
+      border: 2px solid #c9a24b;
+      border-radius: 18px;
+      padding: 44px 24px 28px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 5px rgba(201, 162, 75, 0.22);
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.25s ease;
+      transition: transform 0.3s ease;
     }
-    .envelope:hover { transform: translateY(-3px); }
+    .envelope:hover { transform: translateY(-4px); }
     .flap {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 68px;
-      background: #e9d9b8;
+      height: 78px;
+      background: linear-gradient(180deg, #e5cfa3, #d8be89);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.55s ease;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      border-bottom: 1px solid rgba(154, 118, 42, 0.4);
     }
     .envelope.open .flap { transform: rotateX(180deg); }
     .seal {
       position: relative;
       z-index: 2;
-      width: 48px;
-      height: 48px;
+      width: 58px;
+      height: 58px;
       margin: 12px auto 14px;
       border-radius: 50%;
-      background: #9e1f2d;
-      color: #fff;
+      background: radial-gradient(circle at 30% 30%, #c92a3e, #7c111e);
+      border: 2px solid #e5c168;
+      color: #fff5dc;
       display: grid;
       place-items: center;
-      font-size: 22px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      font-size: 24px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+      animation: pulse 2s infinite;
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
     .envelope.open .seal {
+      animation: none;
       opacity: 0;
-      transform: scale(0.6);
+      transform: scale(0.5);
       height: 0;
       margin: 0 auto;
+      border: 0;
     }
     h1 {
       margin: 6px 0;
-      font-size: 24px;
-      color: #5b131d;
+      font-size: 27px;
+      color: #5b111b;
+      letter-spacing: 0.4px;
     }
     .hint {
-      margin: 0;
-      font-size: 14px;
-      color: #6f5646;
+      margin: 4px 0 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #785b42;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
     }
     .envelope.open .hint { display: none; }
     .letter {
       max-height: 0;
       opacity: 0;
       overflow: hidden;
-      text-align: left;
-      transition: max-height 0.6s ease, opacity 0.5s ease, margin-top 0.4s ease;
+      transition: max-height 0.7s ease, opacity 0.55s ease, margin-top 0.45s ease;
     }
     .envelope.open .letter {
-      max-height: 420px;
+      max-height: 540px;
       opacity: 1;
-      margin-top: 18px;
+      margin-top: 16px;
       padding-top: 16px;
-      border-top: 1px dashed #c8b28d;
+      border-top: 1px dashed #c49f4c;
     }
-    .row {
-      margin: 8px 0;
-      font-size: 16px;
-      line-height: 1.45;
+    .to-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #6b1420;
+      margin: 0 0 10px;
+    }
+    .note-box {
+      font-size: 17px;
+      line-height: 1.55;
+      color: #3a271a;
+      margin: 10px 0 14px;
+      font-style: italic;
+    }
+    .meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      color: #5c4330;
+      margin: 5px 0;
+    }
+    .timer {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(124, 17, 30, 0.08);
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5b111b;
+    }
+    .confetti {
+      position: fixed;
+      top: -20px;
+      font-size: 18px;
+      pointer-events: none;
+      z-index: 10;
+      animation: fall 2.8s linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+      }
     }
     .maker {
       display: none;
-      margin-top: 16px;
+      margin-top: 18px;
       padding: 18px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      background: rgba(255, 250, 240, 0.96);
+      border: 1px solid #c9a24b;
       text-align: left;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     .maker label {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       margin-top: 10px;
-      font-weight: 600;
+      font-weight: 700;
+      color: #5b111b;
     }
     .maker input, .maker textarea {
       width: 100%;
       margin-top: 4px;
-      padding: 9px 10px;
-      border: 1px solid #cbbda6;
-      border-radius: 8px;
+      padding: 9px 11px;
+      border: 1px solid #cdb88d;
+      border-radius: 9px;
       font-size: 14px;
+      background: #fff;
     }
-    .maker button {
+    .btn {
       margin-top: 12px;
       width: 100%;
-      padding: 10px;
+      padding: 11px;
       border: 0;
-      border-radius: 8px;
-      background: #7c1926;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #8c1927, #5b0f18);
+      color: #fff6e0;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
     }
-    #out {
-      margin-top: 12px;
-      text-align: center;
-      word-break: break-all;
-      font-size: 12px;
+    .btn.alt {
+      background: #c9a24b;
+      color: #2b1d14;
+      margin-top: 8px;
     }
-    #out img {
+    #out {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11px;
+      word-break: break-all;
+      color: #4a3525;
+    }
+    #qrBox {
+      display: inline-block;
       margin-top: 10px;
-      border-radius: 8px;
-      border: 6px solid #fff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      padding: 12px;
+      background: #fff;
+      border: 2px solid #c9a24b;
+      border-radius: 12px;
     }
   </style>
 </head>
@@ -157,14 +228,14 @@
     <div class="maker" id="maker">
       <strong>Jańa mirátnama jaratıw</strong>
       <label>Kimge</label>
-      <input id="inTo" value="Arıwxan">
+      <input id="inTo" value="Guldana">
       <label>Kimnen</label>
-      <input id="inFrom" value="Qayrat">
+      <input id="inFrom" value="Nurlibaydan">
       <label>Sáne</label>
-      <input id="inDate" type="date" value="2026-12-30">
+      <input id="inDate" type="date" value="2027-01-02">
       <label>Qosımsha tekst</label>
       <textarea id="inNote" rows="2">Sizdi quwanıshlı kúnimizde kútip qalamız!</textarea>
-      <button type="button" id="genBtn">Silteme hám QR-kod jaratıw</button>
+      <button type="button" class="btn" id="genBtn">Silteme hám QR-kod jaratıw</button>
       <div id="out"></div>
     </div>
   </div>
@@ -173,17 +244,7 @@
     const card = document.getElementById("card");
     const letter = document.getElementById("letter");
     const maker = document.getElementById("maker");
-
-    function addLine(label, value) {
-      if (!value) return;
-      const p = document.createElement("p");
-      p.className = "row";
-      const b = document.createElement("strong");
-      b.textContent = label + ": ";
-      p.appendChild(b);
-      p.appendChild(document.createTextNode(value));
-      letter.appendChild(p);
-    }
+    let burstDone = false;
 
     function encodeData(obj) {
       const bytes = new TextEncoder().encode(JSON.stringify(obj));
@@ -198,49 +259,89 @@
       return JSON.parse(new TextDecoder().decode(bytes));
     }
 
+    function formatDate(iso) {
+      if (!iso || !iso.includes("-")) return iso || "";
+      const parts = iso.split("-");
+      return parts[2] + "." + parts[1] + "." + parts[0];
+    }
+
+    function renderLetter(d) {
+      letter.textContent = "";
+      if (d.to) {
+        const toEl = document.createElement("div");
+        toEl.className = "to-name";
+        toEl.textContent = "Húrmetli " + d.to + "!";
+        letter.appendChild(toEl);
+      }
+      if (d.note) {
+        const noteEl = document.createElement("p");
+        noteEl.className = "note-box";
+        noteEl.textContent = "«" + d.note + "»";
+        letter.appendChild(noteEl);
+      }
+      if (d.date) {
+        const dateEl = document.createElement("p");
+        dateEl.className = "meta";
+        dateEl.textContent = "Sáne: " + formatDate(d.date);
+        letter.appendChild(dateEl);
+      }
+      if (d.from) {
+        const fromEl = document.createElement("p");
+        fromEl.className = "meta";
+        fromEl.textContent = "Húrmet penen: " + d.from;
+        letter.appendChild(fromEl);
+      }
+      if (d.date) {
+        const target = new Date(d.date + "T00:00:00").getTime();
+        const diff = target - Date.now();
+        if (!Number.isNaN(diff) && diff > 0) {
+          const days = Math.floor(diff / 86400000);
+          const hours = Math.floor((diff % 86400000) / 3600000);
+          const timerEl = document.createElement("div");
+          timerEl.className = "timer";
+          timerEl.textContent = "Qalǵan waqıt: " + days + " kún " + hours + " saat";
+          letter.appendChild(timerEl);
+        }
+      }
+    }
+
+    function launchConfetti() {
+      const icons = ["❤", "✨", "✦", "💛"];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("span");
+        el.className = "confetti";
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDelay = Math.random() * 0.6 + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+      }
+    }
+
     const hash = location.hash.slice(1);
     if (hash) {
       try {
-        const d = decodeData(hash);
-        addLine("Kimge", d.to);
-        addLine("Kimnen", d.from);
-        addLine("Sáne", d.date);
-        addLine("Xat", d.note);
+        renderLetter(decodeData(hash));
       } catch (e) {
-        addLine("Xat", "Silteme maǵlıwmatı nadurıs.");
+        renderLetter({ note: "Silteme maǵlıwmatı nadurıs." });
       }
     } else {
-      addLine("Kimge", "Arıwxan");
-      addLine("Kimnen", "Qayrat");
-      addLine("Sáne", "2026-12-30");
-      addLine("Xat", "Sizdi quwanıshlı kúnimizde kútip qalamız!");
+      renderLetter({
+        to: "Guldana",
+        from: "Nurlibaydan",
+        date: "2027-01-02",
+        note: "Sizdi quwanıshlı kúnimizde kútip qalamız!"
+      });
       maker.style.display = "block";
     }
 
     card.addEventListener("click", () => {
-      card.classList.toggle("open");
+      const isOpen = card.classList.toggle("open");
+      if (isOpen && !burstDone) {
+        burstDone = true;
+        launchConfetti();
+      }
     });
 
     document.getElementById("genBtn").addEventListener("click", () => {
-      const payload = {
-        to: document.getElementById("inTo").value.trim(),
-        from: document.getElementById("inFrom").value.trim(),
-        date: document.getElementById("inDate").value,
-        note: document.getElementById("inNote").value.trim()
-      };
-      const base = location.href.split("#")[0];
-      const url = base + "#" + encodeData(payload);
-      const qr = "https://qrserver.com" + encodeURIComponent(url);
-      const out = document.getElementById("out");
-      out.textContent = "";
-      const linkText = document.createElement("div");
-      linkText.textContent = url;
-      const img = document.createElement("img");
-      img.src = qr;
-      img.alt = "QR-kod";
-      out.appendChild(linkText);
-      out.appendChild(img);
-    });
-  </script>
-</body>
-</html>
+    
